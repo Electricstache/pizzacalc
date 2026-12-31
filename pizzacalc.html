@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nona Jeff's Pizza">
+<title>🍕 Nona Jeff's Pizza Palace</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e293b'/%3E%3Cpolygon points='19,20 81,20 78,26 22,26' fill='%23d97706'/%3E%3Cpolygon points='22,26 78,26 50,84' fill='%23facc15' stroke='%23ef4444' stroke-width='3'/%3E%3Ccircle cx='42' cy='36' r='6' fill='%23dc2626'/%3E%3Ccircle cx='58' cy='38' r='5.5' fill='%23dc2626'/%3E%3Ccircle cx='49' cy='52' r='6' fill='%23dc2626'/%3E%3Ccircle cx='44' cy='65' r='4.8' fill='%23dc2626'/%3E%3Ccircle cx='53' cy='43' r='3.5' fill='%2316a34a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e293b'/%3E%3Cpolygon points='19,20 81,20 78,26 22,26' fill='%23d97706'/%3E%3Cpolygon points='22,26 78,26 50,84' fill='%23facc15' stroke='%23ef4444' stroke-width='3'/%3E%3Ccircle cx='42' cy='36' r='6' fill='%23dc2626'/%3E%3Ccircle cx='58' cy='38' r='5.5' fill='%23dc2626'/%3E%3Ccircle cx='49' cy='52' r='6' fill='%23dc2626'/%3E%3Ccircle cx='44' cy='65' r='4.8' fill='%23dc2626'/%3E%3Ccircle cx='53' cy='43' r='3.5' fill='%2316a34a'/%3E%3C/svg%3E">
+<link id="pwa-manifest" rel="manifest" href="">
+<script>
+(function(){
+  const manifest = {
+    name: "Nona Jeff's Pizza Palace",
+    short_name: "Pizza Calc",
+    description: "NY, Roman, Detroit, Tavern & New Haven Pizza Dough & Party Prep Calculator",
+    start_url: window.location.href,
+    display: "standalone",
+    background_color: "#0f172a",
+    theme_color: "#0f172a",
+    icons: [{
+      src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e293b'/%3E%3Cpolygon points='19,20 81,20 78,26 22,26' fill='%23d97706'/%3E%3Cpolygon points='22,26 78,26 50,84' fill='%23facc15' stroke='%23ef4444' stroke-width='3'/%3E%3Ccircle cx='42' cy='36' r='6' fill='%23dc2626'/%3E%3Ccircle cx='58' cy='38' r='5.5' fill='%23dc2626'/%3E%3Ccircle cx='49' cy='52' r='6' fill='%23dc2626'/%3E%3Ccircle cx='44' cy='65' r='4.8' fill='%23dc2626'/%3E%3Ccircle cx='53' cy='43' r='3.5' fill='%2316a34a'/%3E%3C/svg%3E",
+      sizes: "any",
+      type: "image/svg+xml",
+      purpose: "any maskable"
+    }]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type: "application/manifest+json"});
+  document.getElementById("pwa-manifest").href = URL.createObjectURL(blob);
+})();
+</script>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--in:#0b1220;--bdr:#334155;--txt:#f8fafc;--mut:#94a3b8;--red:#ef4444;--grn:#22c55e;--amb:#f59e0b;--blu:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.35}
+button{background:var(--card);color:var(--txt);border:1px solid var(--bdr);border-radius:8px;font-weight:700;cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.blu{background:#1d4ed8;border-color:#2563eb;color:#fff}
+button.cook-on{background:#14532d;border-color:var(--grn);color:#bbf7d0}
+select,input{background:var(--in);color:var(--txt);border:1px solid var(--bdr);border-radius:7px;font-weight:700}
+.bdg{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--in);border:1px solid var(--bdr);color:var(--mut)}
+.bdg.ok{border-color:#166534;color:var(--grn)}
+.bdg.wrn{border-color:#92400e;color:var(--amb)}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:8px 16px;border-radius:8px;font-size:.82rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;white-space:nowrap}
+.toast.show{opacity:1}
+.pie-sel{width:100%;margin:4px 0 5px;padding:5px 8px;font-size:.82rem;background:var(--card);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);font-weight:700}
+.cat-hdr{font-size:.68rem;font-weight:800;color:var(--amb);text-transform:uppercase;letter-spacing:.05em;padding:9px 0 3px;margin-top:4px;border-bottom:1px solid rgba(51,65,85,.7)}
+.cat-hdr:first-child{padding-top:0;margin-top:0}
+.pct-wrap{display:inline-flex;align-items:center;gap:3px}
+.pct-sym{font-size:.78rem;color:var(--mut);font-weight:700}
+@media(max-width:959px){
+  body{padding-bottom:76px}
+  header{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--bdr);padding:10px 14px}
+  .hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  h1{font-size:1.05rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hdr-acts{display:flex;gap:6px;flex-shrink:0}
+  .hdr-acts button{padding:7px 10px;font-size:.78rem}
+  .desk-only{display:none!important}
+  .ball-bar{margin-top:8px;background:var(--in);border:1px solid #166534;border-radius:8px;padding:7px 12px;display:flex;justify-content:space-between;align-items:center}
+  .ball-lbl{font-size:.66rem;font-weight:800;letter-spacing:.05em;color:var(--mut)}
+  .ball-sub{font-size:.74rem;color:var(--mut);font-weight:600}
+  .ball-val{font-size:.98rem;font-weight:800;color:var(--grn)}
+  main{padding:12px 14px;max-width:600px;margin:0 auto}
+  .tab{display:none}
+  .tab.active{display:block}
+  .card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+  .card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--bdr)}
+  .card-t{font-size:.92rem;font-weight:800}
+  .ctrl-grid{display:flex;flex-direction:column;gap:12px}
+  .fld label{display:block;font-size:.74rem;font-weight:700;color:var(--mut);margin-bottom:5px}
+  .fld select,.fld input{width:100%;padding:9px 10px;font-size:.95rem}
+  .step-row{display:flex;align-items:center;gap:8px}
+  .step-btn{width:42px;height:40px;font-size:1.2rem;background:var(--in);flex-shrink:0}
+  .step-val{flex:1;text-align:center;font-size:1rem;font-weight:800;background:var(--in);border:1px solid var(--bdr);border-radius:8px;padding:8px}
+  .dim-2{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+  .hint{font-size:.7rem;color:var(--mut);margin-top:4px}
+  .row-item{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(51,65,85,.5);gap:8px}
+  .row-item:last-child{border-bottom:none}
+  .ri-info{flex:1;min-width:0}
+  .ri-name{font-size:.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ri-sub{font-size:.72rem;color:var(--mut);margin-top:2px}
+  .ri-pies{font-size:.72rem;color:#93c5fd;font-weight:600;margin-top:2px}
+  .ri-ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .mini-btn{width:34px;height:34px;font-size:1.05rem;background:var(--in)}
+  .mini-cnt{min-width:24px;text-align:center;font-weight:800;font-size:.9rem}
+  .ri-wt{min-width:56px;text-align:right;font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums}
+  .pct-in{width:58px;padding:5px 4px;font-size:.85rem;text-align:right}
+  .mob-exp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .mob-exp button{padding:11px;font-size:.84rem}
+  .pies-grid{display:flex;flex-direction:column;gap:8px}
+  .pie-box{background:var(--in);border:1px solid var(--bdr);border-radius:10px;padding:10px 12px}
+  .pie-top{display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:2px}
+  .pie-n{font-weight:800;color:var(--red)}
+  .pie-s{font-weight:700;color:var(--amb)}
+  .pie-ls{font-size:.78rem;color:var(--mut)}
+  nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(15,23,42,.98);border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 4px}
+  .nav-btn{background:none;border:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;font-size:.68rem}
+  .nav-btn span{font-size:1.15rem}
+  .nav-btn.active{color:var(--red)}
+}
+@media(min-width:960px){
+  body{padding:16px 20px 32px}
+  header{max-width:1620px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  h1{font-size:1.35rem;font-weight:800}
+  .hdr-acts{display:flex;gap:8px}
+  .hdr-acts button{padding:8px 13px;font-size:.82rem}
+  .mob-only,nav,.mob-exp{display:none!important}
+  main{max-width:1620px;margin:0 auto}
+  .tab{display:block!important}
+  .card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+  .card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--bdr)}
+  .card-t{font-size:.95rem;font-weight:800}
+  .ctrl-grid{display:grid;grid-template-columns:1.3fr .85fr 1fr 1fr .9fr 1fr 1.35fr;gap:10px;align-items:start}
+  .fld label{display:block;font-size:.7rem;font-weight:700;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+  .fld select,.fld input{width:100%;padding:6px 8px;font-size:.85rem;height:31px}
+  .step-row{display:flex;align-items:center;gap:4px}
+  .step-btn{width:28px;height:31px;font-size:.95rem;background:var(--in)}
+  .step-val{flex:1;text-align:center;font-size:.88rem;font-weight:800;background:var(--in);border:1px solid var(--bdr);border-radius:7px;height:31px;line-height:29px}
+  .dim-2{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center}
+  .ball-desk{background:var(--in);border:1px solid #166534;border-radius:7px;height:31px;line-height:29px;padding:0 10px;font-weight:800;font-size:.9rem;color:var(--grn);text-align:center}
+  .hint{font-size:.68rem;color:var(--mut);margin-top:4px;white-space:nowrap}
+  .desk-cols{display:grid;grid-template-columns:1fr 1.05fr 1.35fr;gap:14px;align-items:stretch}
+  .desk-cols .card{margin-bottom:0;display:flex;flex-direction:column}
+  .row-item{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(51,65,85,.45);gap:6px}
+  .row-item:last-child{border-bottom:none}
+  .ri-info{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .ri-name{font-size:.84rem;font-weight:700}
+  .ri-sub{font-size:.72rem;color:var(--mut)}
+  .ri-pies{font-size:.72rem;color:#93c5fd;font-weight:700}
+  .ri-ctrl{display:flex;align-items:center;gap:5px;flex-shrink:0}
+  .mini-btn{width:24px;height:24px;font-size:.85rem;background:var(--in);border-radius:5px}
+  .mini-cnt{min-width:20px;text-align:center;font-weight:800;font-size:.84rem}
+  .ri-wt{min-width:56px;text-align:right;font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums}
+  .pct-in{width:54px;padding:3px 4px;font-size:.82rem;text-align:right}
+  .pies-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .pie-box{background:var(--in);border:1px solid var(--bdr);border-radius:9px;padding:10px 12px}
+  .pie-top{display:flex;justify-content:space-between;font-size:.74rem;margin-bottom:2px}
+  .pie-n{font-weight:800;color:var(--red)}
+  .pie-s{font-weight:700;color:var(--amb)}
+  .pie-ls{font-size:.76rem;color:var(--mut)}
+  .toast{bottom:24px}
+}
+#customPie{margin:auto;padding:0;background:var(--card);color:var(--txt);border:1px solid var(--bdr);border-radius:16px;width:min(660px,94vw);max-width:94vw;max-height:92vh;max-height:92dvh;box-shadow:0 18px 65px #0008}
+#customPie[open]{display:flex;flex-direction:column}
+#customPie::backdrop{background:#020617c9}
+body:has(#customPie[open]){overflow:hidden}
+#customPie .cp-head{padding:14px 16px;border-bottom:1px solid var(--bdr)}
+#customTitle{font-size:1.1rem;color:var(--amb);margin:0 0 4px}
+#customPie .cp-sauce{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.86rem;font-weight:700}
+#customSauce{flex:1;min-width:0;padding:9px 8px;font-size:1rem;min-height:42px}
+@media(max-width:450px){#customPie .cp-sauce{display:grid;grid-template-columns:100%;gap:4px}#customSauce{width:100%}}
+@media(max-height:480px){#customPie .cp-head,#customPie .cp-actions{padding:6px 12px}}
+#customChoices{overflow:auto;overscroll-behavior:contain;padding:12px 14px;background:#0f172a}
+#customChoices fieldset{border:0;margin:0 0 14px;min-width:0;padding:0}
+#customChoices .cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:6px}
+#customChoices label{display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 9px;background:var(--card);border:1px solid var(--bdr);border-radius:9px;font-size:.8rem;cursor:pointer}
+#customChoices label:has(:checked){border-color:var(--amb);background:#38291f}
+#customChoices input{flex:none;width:18px;height:18px;accent-color:var(--amb)}
+#customChoices small{margin-left:auto;color:var(--mut);white-space:nowrap}
+#customPie .cp-actions{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--bdr)}
+#customPie button{flex:1;min-height:42px}
+.pie-edit{margin-top:7px;font-size:.78rem;padding:6px 10px}
+#ticketBar:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;container-type:inline-size}
+#ticketBar :is(select,button){box-sizing:border-box;width:100%;min-width:0;height:42px;padding:0 6px;font-size:.84rem;border-radius:8px;font-weight:700}
+@container (max-width:470px){#ticketBar :is(select,button){grid-column:1/-1}}
+@media(min-width:960px){
+ .desk-cols{grid-template-columns:minmax(0,2.05fr) minmax(0,1.35fr);align-items:start}
+ .recipe-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px;align-items:start}
+ .recipe-columns>.tab{min-width:0;align-self:stretch}
+ .recipe-columns>.tab>.card{height:100%}
+ #tab-pies{grid-column:1/-1}
+ .pies-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card-h{flex-wrap:wrap;gap:5px}
+ .ctrl-grid>*{min-width:0}
+ .hint{white-space:normal}
+}
+@media(min-width:960px) and (max-width:1199px){
+ .desk-cols .card{padding:12px 10px}
+ .desk-cols .ri-ctrl{gap:3px}
+ .desk-cols .ri-name{font-size:.8rem}
+ .desk-cols .ri-wt{min-width:48px}
+ .desk-cols .row-item{padding:4px 0}
+}
+@media(max-width:959px){
+ body:not(.advanced) :is(.advanced-only,#areaBdg,#totDoughHint,#areaHint),body.advanced .quick-count{display:none!important}
+ body:not(.advanced) #ticketBar:not([hidden]){grid-template-columns:1fr}
+ body:not(.advanced) nav{grid-template-columns:repeat(4,1fr)}
+ .quick-count{font-size:.95rem;font-weight:800;color:var(--grn)}
+ .ball-bar{gap:8px;padding:5px 6px 5px 12px}
+ .ball-sub{display:inline-block}
+ #advancedBtn{padding:0 12px;min-height:42px;flex:none;font-size:.82rem}
+ #advancedBtn[aria-expanded=true]{background:#14532d;border-color:var(--grn);color:#bbf7d0}
+ .mob-exp{margin-top:12px}
+}
+.pie-box,.pie-sel{min-width:0}
+.pie-box{display:flex;flex-direction:column}
+.pie-top{gap:6px;flex-wrap:wrap}
+.pie-ls{line-height:1.45;flex:1}
+.pie-choice{position:relative;border-radius:7px;border:1px solid var(--bdr);background:var(--card);margin:6px 0;padding:9px 30px 9px 11px;font-size:.86rem;font-weight:700}
+.pie-choice:after{content:"";position:absolute;right:13px;top:calc(50% - 5px);width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);pointer-events:none}
+.pie-choice:focus-within{outline:2px solid var(--amb)}
+.pie-choice .pie-sel{position:absolute;inset:0;margin:0;opacity:0;height:100%;width:100%;cursor:pointer;font-size:16px}
+@media(forced-colors:active){.pie-choice .pie-sel{opacity:1}.pie-choice:after{display:none}}
+.amount{margin-top:10px;border-top:1px solid var(--bdr);padding-top:9px}
+.amount-label{display:flex;justify-content:space-between;align-items:center;gap:4px;color:var(--mut);font-weight:600;font-size:.76rem;margin-bottom:7px}
+.amount-label output{color:var(--amb);font-variant-numeric:tabular-nums;font-weight:750}
+.segments{display:grid;grid-template-columns:repeat(3,1fr);background:#10151f;border:1px solid var(--bdr);padding:3px;gap:3px;border-radius:11px}
+.segments button{min-width:0;min-height:34px;background:transparent;font-size:.79rem;color:#c3ccda;font-weight:650;border:1px solid transparent;padding:4px 0;border-radius:8px;transition:background .15s}
+.segments button:hover{background:#2a3446}
+.segments button[aria-pressed=true]{color:#281802;background:#ffbe54;box-shadow:0 1px 4px #0004}
+.segments button:focus-visible{outline:2px solid white;outline-offset:1px}
+@media(max-width:959px){.segments button{min-height:40px}}
+#ticketPrint{display:none}
+
+#tab-menu{line-height:1.5}
+#tab-menu .card-h{flex-wrap:wrap;gap:8px}
+#issues:empty{display:none}
+.adminKey[aria-expanded=true]{background:#14532d;border-color:var(--grn);color:#bbf7d0}
+@media(max-height:500px) and (max-width:959px){header{position:static}#customPie .cp-sauce{display:flex}#customTitle{font-size:1rem}#customSauce{min-width:0}}
+@media(min-width:960px){.ri-info{overflow-wrap:anywhere}}
+@media(min-width:960px){#tab-menu{display:none!important}.hdr-acts{flex-wrap:wrap;justify-content:flex-end}.hint{white-space:normal}}
+@media(max-width:959px){h1{white-space:normal;overflow:visible}.hdr-acts{flex-wrap:wrap;justify-content:flex-end;flex-shrink:1}.hdr-acts button{white-space:nowrap}.ri-name,.ri-pies{white-space:normal;overflow-wrap:anywhere}}
+body.advanced :is(#menuNav,#tab-menu),body:not(.advanced) .stock{display:none!important}
+.panel{width:min(94vw,490px);margin:auto;background:var(--card);color:var(--txt);border:1px solid var(--bdr);border-radius:16px;padding:16px;max-height:86vh;max-height:86dvh}
+.panel::backdrop{background:#020617cc}
+body:has(dialog[open]){overflow:hidden}
+.panel[open]{display:flex;flex-direction:column}
+.panel button,#tab-menu button,.stock button,.pie-edit{padding:10px 14px;min-height:42px}
+#pin{width:100%;padding:10px;font-size:1.35rem;text-align:center;letter-spacing:.45em;margin:10px 0}
+#pinError,.warning{color:#fdba74;font-size:.85rem;margin-bottom:8px}
+.actions,.stock{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.actions button{flex:1}
+.stock{margin-bottom:12px;color:var(--amb);font-size:.82rem}
+.stock strong{margin-right:auto}
+.row-item.out :is(.ri-info,.ri-ctrl){opacity:.5}
+.stockBox{width:18px;height:18px;accent-color:var(--red);cursor:pointer;flex:none}
+#pickList{overflow:auto;overscroll-behavior:contain;margin:10px 0}
+#pickList button{display:block;width:100%;text-align:left;color:var(--txt);background:var(--in);margin-bottom:6px;font-size:1rem}
+#pickList button:hover,#pickList button[aria-current=true]{border-color:var(--amb)}
+#pickList small,#tab-menu p{display:block;font-weight:400;color:#bac8db;font-size:.86rem;line-height:1.5;margin-top:3px}
+#tab-menu h2{color:var(--amb);font-size:1.05rem;margin:18px 0 6px}
+#tab-menu article{padding:12px 0;border-bottom:1px solid var(--bdr)}
+#tab-menu h3{font-size:1.04rem}
+#tab-menu .finish{color:#fdba74}
+.pie-choice{text-align:left;white-space:normal;min-height:42px}
+.pie-box.conflict{border-color:var(--amb)}
+#customChoices label span{overflow-wrap:anywhere}
+#customChoices label button{flex:none;padding:4px}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+body:not(.advanced) .adminMessage{display:none}
+#pizzaKey{padding:0;background:none;border:none;font-size:1.4rem;min-width:40px;min-height:40px;vertical-align:middle}
+#pizzaKey[aria-pressed=true]{background:#14532d}
+#partyText{display:block;width:100%;padding:10px;margin:10px 0;font:inherit;color:var(--txt);background:var(--in);border:1px solid var(--bdr);border-radius:8px;resize:vertical;line-height:1.45}
+.adminMessage button{padding:9px 12px}
+#tab-review{grid-column:1/-1;min-width:0}
+#partyNote{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;border-left:3px solid var(--amb);padding:4px 12px;margin-bottom:20px;color:var(--txt)}
+#partyNote:empty{display:none}
+#orderInfo{font-size:.92rem;color:var(--amb);font-weight:700}
+#orderList article{border-bottom:1px solid var(--bdr);padding:12px 0;line-height:1.45}
+#orderList p{font-size:.88rem;color:#bac8db;margin-top:4px}
+@media(max-width:959px){
+ .hdr-top h1{display:flex;align-items:center;gap:5px}
+ .hdr-top,nav{max-width:600px;margin:auto}
+ nav{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ .nav-btn{min-width:0;overflow-wrap:anywhere}
+ body.advanced .nav-btn{font-size:clamp(.57rem,2.6vw,.68rem)}
+}
+@media print{
+ body.printing-tickets{background:white!important;color:black!important;padding:0!important;margin:0}
+ body.printing-tickets > :not(#ticketPrint){display:none!important}
+ body.printing-tickets #ticketPrint{display:block;font-family:"Courier New",monospace;max-width:100%;color:black}
+ #ticketPrint article{break-inside:avoid;page-break-inside:avoid}
+ #ticketPrint article div{overflow-wrap:anywhere;white-space:pre-wrap}
+}
+</style><style id="ticketPageStyle"></style>
+</head>
+<body>
+<header>
+  <div class="hdr-top">
+    <h1><span class="desk-only">🍕</span><button class="mob-only" id="pizzaKey" aria-label="Toggle Admin mode" aria-pressed="false" onclick="toggleAdvanced()">🍕</button> Nona Jeff's Pizza Palace</h1>
+    <div class="hdr-acts mob-only">
+      <button id="cookBtn" class="advanced-only" onclick="toggleCook()">☀️ Cook Mode</button>
+      <button onclick="resetAll()">🔄 Reset</button>
+    </div>
+  </div>
+  <div class="hdr-acts desk-only">
+    <button class="pri" onclick="openPartyPDF(false)">🖨️ Print Supplies List</button>
+    <button class="blu" onclick="openPartyPDF(true)">🖨️ Print Recipe</button>
+    <button aria-expanded="false" class="adminKey" onclick="toggleAdvanced()">Admin ▾</button>
+    <button onclick="resetAll()">🔄 Reset</button>
+  </div>
+
+
+
+
+
+
+
+
+
+</header>
+<main>
+  <section id="tab-menu" class="tab"><div class="card">
+    <div class="card-h"><strong>Our Menu</strong><button class="blu" onclick="menuPDF()">Export Menu PDF</button></div>
+    <div id="menuContent"></div>
+  </div></section>
+  <div class="stock desk-only"><strong>Inventory · Check the box on the right for Out of Stock</strong>
+    <button onclick="restoreStock()">Restore All Ingredients</button>
+    <button class="blu" onclick="publish()">Export Customer HTML</button>
+  </div>
+  <div class="warning" id="issues" role="status"></div>
+  <section id="tab-setup" class="tab active">
+    <div class="card adminMessage">
+      <label class="card-t" for="partyText">Step 3 · Party message</label>
+      <textarea id="partyText" rows="4" oninput="saveMessage()"></textarea>
+      <button onclick="byId('partyText').value=defaultMessage;saveMessage()">Restore default message</button>
+      <span class="hint" id="messageStatus" role="status"></span>
+    </div>
+    <div class="card mob-only advanced-only">
+      <div class="ball-lbl">DOUGH BALL WEIGHT</div>
+      <span class="ball-val" id="ballValM">466 g</span>
+      <span class="ball-sub" id="ballSubM"></span>
+    </div>
+    <div class="card">
+      <div class="card-h"><div class="card-t">⚙️ Party Parameters</div><span class="bdg ok" id="areaBdg">201.1 in²</span></div>
+      <div class="ctrl-grid">
+        <div class="fld">
+          <label>🍕 Pizza Style</label>
+          <select id="styleSel" onchange="applyStyle()">
+            <option value="ny">🗽 NY Style</option>
+            <option value="newhaven">🔥 New Haven Apizza</option>
+            <option value="tavern">✂️ Chicago Tavern Thin</option>
+            <option value="roman">🇮🇹 Roman / Al Taglio Pan</option>
+            <option value="detroit">🚗 Detroit Pan</option>
+            <option value="custom">⚙️ Custom</option>
+          </select>
+          <div class="hint" id="styleHint">90/10 High-Gluten &amp; Spelt</div>
+        </div>
+        <div class="fld">
+          <label>🔢 Total Pizzas</label>
+          <div class="step-row">
+            <button class="step-btn" onclick="stepPies(-1)">−</button>
+            <div class="step-val" id="pieDisp">4</div>
+            <button class="step-btn" onclick="stepPies(1)">+</button>
+          </div>
+          <div class="hint" id="totDoughHint">1,864 g total dough</div>
+        </div>
+        <div class="fld advanced-only">
+          <label>📐 Shape &amp; Units</label>
+          <select id="shapeSel" onchange="onShape()">
+            <option value="round_in">⭕ Round (in)</option>
+            <option value="rect_in">▭ Rectangle (in)</option>
+            <option value="rect_cm">▭ Rectangle (cm)</option>
+          </select>
+          <div class="hint" id="areaHint">201.1 sq in surface</div>
+        </div>
+        <div class="fld" id="roundFld">
+          <label>📏 Diameter (in)</label>
+          <input type="number" id="diamIn" value="16" min="6" max="30" step="1" oninput="recalc()">
+          <div class="hint">Whole inches</div>
+        </div>
+        <div class="fld" id="rectFld" style="display:none">
+          <label id="rectLbl">📏 Length × Width</label>
+          <div class="dim-2">
+            <input type="number" id="lenIn" value="60" min="5" max="120" step="0.5" oninput="recalc()">
+            <span style="color:var(--mut);font-weight:800">×</span>
+            <input type="number" id="widIn" value="20" min="5" max="120" step="0.5" oninput="recalc()">
+          </div>
+          <div class="hint" id="rectHint">Pan dimensions</div>
+        </div>
+        <div class="fld advanced-only">
+          <label>⚖️ Thickness Factor</label>
+          <input type="number" id="tfIn" value="2.32" min="1" max="6" step="0.01" oninput="markCustom();recalc()">
+          <div class="hint" id="tfHint">NY Classic (g/in²)</div>
+        </div>
+        <div class="fld desk-only">
+          <label>🥣 Dough Ball Weight</label>
+          <div class="ball-desk" id="ballValD">466 g</div>
+          <div class="hint" id="ballSubD">16.4 oz • 201 in²</div>
+        </div>
+        <div class="fld">
+          <label>🎉 Party Preset</label>
+          <select id="presetSel" onchange="applyPreset()">
+            <option value="classic_cheese" selected>🧀 Classic Cheese</option>
+            <option value="none">✍️ Manual / Custom</option>
+            <option value="classic_ny">🗽 Classic NY Party</option>
+            <option value="bbq_crowd">🍗 Crowd-Pleaser + BBQ</option>
+            <option value="roman_feast">🇮🇹 Roman Al Taglio Feast</option>
+            <option value="meat_spicy">🌶️ Meat Lovers &amp; Spicy</option>
+            <option value="veggie_white">🥬 Veggie &amp; White Night</option>
+          </select>
+          <div class="hint">Autofills sauces &amp; toppings</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="desk-cols">
+    <div class="recipe-columns">
+    <section id="tab-dough" class="tab">
+      <div class="card">
+        <div class="card-h"><div class="card-t">1. 🌾 Dough Formula</div><span class="bdg ok" id="totDoughBdg">1,864 g</span></div>
+        <div id="doughList" style="flex:1"></div>
+        <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--bdr);display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);font-weight:700">
+          <span>Total %: <strong id="totPct" style="color:var(--txt)">170.0%</strong></span>
+          <span>Flour: <strong id="totFlour" style="color:var(--txt)">1,096 g</strong></span>
+        </div>
+      </div>
+    </section>
+    <section id="tab-sauce" class="tab">
+      <div class="card">
+        <div class="card-h"><div class="card-t">2. 🍅 Sauces &amp; 🧀 Cheeses</div><span class="bdg ok" id="sauceBdg">✓ 4 / 4 pies</span></div>
+<div class="stock desk-only" style="justify-content:flex-end;margin:0">Out of Stock ↓</div>        <div id="sauceList"></div>
+        <div style="margin:10px 0 6px;padding-top:8px;border-top:1px solid var(--bdr);font-size:.76rem;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em">🧀 Cheese Blend</div>
+<div class="stock desk-only" style="justify-content:flex-end;margin:0">Out of Stock ↓</div>        <div id="cheeseList" style="flex:1"></div>
+      </div>
+    </section>
+    <section id="tab-pies" class="tab">
+    <div class="card">
+      <div class="card-h"><div class="card-t">Choose ya toppings!</div><span class="bdg ok" id="piesBdg">Manual Mode</span></div>
+      <div class="pies-grid" id="piesList"></div>
+
+
+
+
+
+
+
+
+
+
+    </div>
+    <div class="mob-exp advanced-only">
+      <button class="pri" onclick="openPartyPDF(false)">🖨️ Print Supplies List</button>
+      <button class="blu" onclick="openPartyPDF(true)">🖨️ Print Recipe</button>
+    </div>
+    </section>
+
+    <section class="tab" id="tab-review">
+      <div class="card">
+        <p id="partyNote"></p>
+        <div class="card-h"><h2 class="card-t">Order Summary</h2></div>
+        <div id="orderInfo"></div>
+        <div id="orderList"></div>
+      <div id="ticketBar" hidden>
+        <select class="advanced-only" id="ticketSize" aria-label="PDF paper size">
+          <option value="0">Letter (8.5 x 11 in)</option>
+          <option value="80">Receipt (80 mm)</option>
+          <option value="58">Receipt (58 mm)</option>
+        </select>
+        <button class="blu advanced-only" onclick="openTickets()">Print PDF</button>
+        <button class="pri" onclick="openTickets(true)">Save PDF</button>
+      </div>
+      <p id="printHelp" hidden class="hint advanced-only" role="status">No print dialog? Open in Chrome or Safari, or use Save PDF.</p>
+      </div>
+    </section>
+    </div>
+    <section id="tab-toppings" class="tab">
+      <div class="card">
+        <div class="card-h"><div class="card-t">3. 🥓 Toppings</div><span class="bdg" id="topBdg">0 active</span></div>
+<div class="stock desk-only" style="justify-content:flex-end;margin:0">Out of Stock ↓</div>        <div id="topList" style="flex:1"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="ticketPrint" aria-hidden="true"></div>
+<nav> 
+  <button class="nav-btn" id="menuNav" onclick="goTab('menu',this)"><span>📖</span>Menu</button>
+  <button class="nav-btn active" onclick="goTab('setup',this)"><span>⚙️</span>Step 1</button>
+  <button class="nav-btn advanced-only" onclick="goTab('dough',this)"><span>🌾</span>Dough</button>
+  <button class="nav-btn advanced-only" onclick="goTab('sauce',this)"><span>🍅</span>Sauce/Chz</button>
+  <button class="nav-btn advanced-only" onclick="goTab('toppings',this)"><span>🥓</span>Toppings</button>
+  <button class="nav-btn" onclick="goTab('pies',this)"><span>🍕</span>Step 2</button>
+  <button class="nav-btn" onclick="goTab('review',this)"><span>📋</span>Step 3</button>
+</nav>
+<div class="toast" id="toast">Copied!</div>
+
+<dialog id="lock" class="panel" aria-labelledby="lockTitle">
+<form onsubmit="unlock(event)">
+<h2 id="lockTitle">Admin access</h2>
+<label for="pin">Enter your four-digit passcode</label>
+<input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autofocus oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+<div id="pinError" role="alert"></div>
+<div class="actions"><button type="button" onclick="byId('lock').close()">Cancel</button><button class="blu">Enter</button></div>
+</form></dialog>
+<dialog id="picker" class="panel" aria-labelledby="pickTitle"><h2 id="pickTitle">Choose a pizza</h2>
+<div id="pickList"></div><button onclick="byId('picker').close()">Cancel</button></dialog>
+<script id="inventory" type="application/json">{"version":"local","out":[]}</script>
+<dialog id="customPie" aria-labelledby="customTitle">
+  <div class="cp-head"><h2 id="customTitle" tabindex="-1" autofocus></h2>
+    <label for="customSauce" class="cp-sauce">Sauce Base
+      <select id="customSauce"></select>
+    </label>
+  </div>
+  <div id="customChoices"></div>
+  <div class="cp-actions"><button onclick="customDialog.close()">Cancel</button>
+    <button class="blu" onclick="saveCustom()">Okay</button></div>
+</dialog>
+<script>
+const STYLES={
+  ny:{name:"NY Style",hint:"90/10 High-Gluten & Spelt",tfH:"NY Classic (g/in²)",shape:"round_in",d:16,l:16,w:16,tf:2.32,two:true,f1:"🌾 High-Gluten Flour",p1:90,f2:"🌾 Sifted Spelt / Rye",p2:10,wat:65,slt:1.5,yst:.5,sug:2,oil:3.3,sc:188,mz:188,pc:11,pm:10},
+  newhaven:{name:"New Haven Apizza",hint:"High hydration, light mozz",tfH:"Apizza Thin (g/in²)",shape:"round_in",d:16,l:16,w:16,tf:2.15,two:true,f1:"🌾 High-Gluten Flour",p1:95,f2:"🌾 Whole Wheat Flour",p2:5,wat:68,slt:2.8,yst:.35,sug:0,oil:0,sc:175,mz:110,pc:22,pm:12},
+  tavern:{name:"Chicago Tavern Thin",hint:"Crisp cracker-thin crust",tfH:"Tavern Thin (g/in²)",shape:"round_in",d:16,l:16,w:16,tf:1.85,two:true,f1:"🌾 Bread Flour",p1:90,f2:"🌽 Semolina / Cornmeal",p2:10,wat:53,slt:2.2,yst:.4,sug:1,oil:6,sc:165,mz:195,pc:12,pm:10},
+  roman:{name:"Roman / Al Taglio",hint:"70% hydration 00 Pan",tfH:"Roman Pan (g/in²)",shape:"rect_cm",d:16,l:60,w:20,tf:3.4,two:false,f1:"🌾 00 Flour",p1:100,f2:"",p2:0,wat:70,slt:2,yst:.7,sug:0,oil:4,sc:180,mz:175,pc:12,pm:12},
+  detroit:{name:"Detroit Pan",hint:"73.3% hydration Bread Flour",tfH:"Detroit Pan (g/in²)",shape:"rect_in",d:16,l:14,w:10,tf:4.1,two:false,f1:"🌾 Bread Flour",p1:100,f2:"",p2:0,wat:73.33,slt:3,yst:1.67,sug:0,oil:0,sc:210,mz:340,pc:15,pm:15}
+};
+let numPies=4, dSt={malt:0,two:true,f1:"🌾 High-Gluten Flour",p1:90,f2:"🌾 Sifted Spelt / Rye",p2:10,wat:65,slt:1.5,yst:.5,sug:2,oil:3.3};
+const SAUCES=[
+  {id:"tomato",name:"🍅 Classic Tomato",r:1,g:188,p:4},
+  {id:"white",name:"🧄 Bianca Sauce",r:.75,g:141,p:0},
+  {id:"pesto",name:"🌿 Basil Pesto",r:.65,g:122,p:0},
+  {id:"oil",name:"🫒 Olive Oil Base",r:.16,g:30,p:0},
+  {id:"bbq",name:"🍖 KC BBQ Sauce",r:.8,g:150,p:0}
+];
+const CHEESES=[
+  {id:"mozz",name:"🧀 Mozzarella",g:188,p:4},
+  {id:"pec",name:"🧂 Pecorino Romano",g:11,p:4},
+  {id:"parm",name:"🧀 Grated Parmesan",g:10,p:0},
+  {id:"ched",name:"🟧 Sharp Cheddar (BBQ)",g:94,p:0}
+];
+const TOPS=[
+  // Meats (Alphabetical)
+  {id:"bacon",cat:"🥩 Meats",name:"🥓 Bacon",g:55,p:0},
+  {id:"pep",cat:"🥩 Meats",name:"🍕 Cup-and-Char Pepperoni",g:75,p:0},
+  {id:"chicken",cat:"🥩 Meats",name:"🍗 Grilled Chicken",g:95,p:0},
+  {id:"ham",cat:"🥩 Meats",name:"🍖 Ham",g:75,p:0},
+  {id:"sausage",cat:"🥩 Meats",name:"🌭 Italian Sausage",g:85,p:0},
+  // Veggies & Herbs (Alphabetical)
+  {id:"peppers",cat:"🥬 Veggies & Herbs",name:"🫑 Bell Peppers",g:50,p:0},
+  {id:"olives",cat:"🥬 Veggies & Herbs",name:"🫒 Black Olives",g:45,p:0},
+  {id:"shroom",cat:"🥬 Veggies & Herbs",name:"🍄 Mushrooms",g:60,p:0},
+  {id:"basil",cat:"🥬 Veggies & Herbs",name:"🌿 Fresh Basil (post-bake)",g:10,p:0},
+  {id:"cilantro",cat:"🥬 Veggies & Herbs",name:"🌱 Fresh Cilantro",g:10,p:0},
+  {id:"jalapeno",cat:"🥬 Veggies & Herbs",name:"🌶️ Fresh Jalapeños",g:30,p:0},
+  {id:"onion",cat:"🥬 Veggies & Herbs",name:"🧅 Red Onion",g:35,p:0},
+  {id:"tomatoes",cat:"🥬 Veggies & Herbs",name:"🍅 Tomatoes",g:65,p:0},
+  {id:"garlic",cat:"🥬 Veggies & Herbs",name:"🧄 Shaved Garlic (light)",g:8,p:0},
+  {id:"pineapple",cat:"🍍 Fruits",name:"🍍 Pineapple",g:80,p:0},
+  // Extra Cheeses (Alphabetical)
+  {id:"burrata",cat:"🧀 Extra Cheeses",name:"🤍 Burrata (post-bake)",g:115,p:0},
+  {id:"fmozz",cat:"🧀 Extra Cheeses",name:"⚪ Fresh Mozzarella",g:90,p:0},
+  {id:"extraMozz",cat:"🧀 Extra Cheeses",name:"🧀 Extra Mozzarella",get g(){return Math.round(CHEESES[0].g/2)},p:0},
+  {id:"ricotta",cat:"🧀 Extra Cheeses",name:"🍨 Ricotta Dollops (post-bake)",g:85,p:0},
+  // Finishing Drizzles (Alphabetical)
+  {id:"balsamic",cat:"🍯 Finishing Drizzles",name:"🍾 Balsamic Glaze (drizzle)",g:18,p:0},
+  {id:"honey",cat:"🍯 Finishing Drizzles",name:"🍯 Hot Honey (drizzle)",g:20,p:0},
+  // Roman Style Exclusives (Bottom)
+  {id:"mortadella",cat:"🇮🇹 Roman Exclusives",name:"🥩 Mortadella",g:85,p:0},
+  {id:"potato",cat:"🇮🇹 Roman Exclusives",name:"🥔 Rosemary/Potato",g:95,p:0}
+];
+const PIE_TYPES={
+  cheese:{t:"Classic Cheese",s:"tomato",x:[],pec:true,parm:false,ched:false},
+  pep:{t:"Classic Pep",s:"tomato",x:["pep"],pec:true,parm:false,ched:false},
+  jeff_fav:{t:"Jeff's Favorite",s:"tomato",x:["pep","olives","shroom"],pec:true,parm:false,ched:false},
+  kaelynn_fav:{t:"Kaelynn's Favorite",s:"tomato",x:["pep","tomatoes","onion"],pec:true,parm:false,ched:false},
+  bryants_classic:{t:"Bryant's Classic",s:"tomato",x:["pep","olives"],pec:true,parm:false,ched:false},
+  sweet_spicy:{t:"Sweet & Spicy Pep",s:"tomato",x:["pep","jalapeno","honey"],pec:true,parm:false,ched:false},
+  sausage_combo:{t:"Sausage, Onion, Shroom",s:"tomato",x:["sausage","onion","shroom"],pec:true,parm:false,ched:false},
+  double_pep_honey:{t:"Double Pep Hot Honey",s:"tomato",x:["pep","pep","honey"],pec:true,parm:false,ched:false},
+  meatza:{t:"Meatza",s:"tomato",x:["sausage","pep","bacon"],pec:true,parm:false,ched:false},
+  pep_ricotta:{t:"Pepperoni Ricotta Basil",s:"tomato",x:["pep","ricotta","basil"],pec:true,parm:false,ched:false},
+  margherita:{t:"Margherita",s:"tomato",x:["fmozz","tomatoes","basil"],pec:true,parm:true,ched:false},
+  pesto_fmozz:{t:"Pesto, Fresh Mozz, Tomato",s:"pesto",x:["fmozz","tomatoes"],pec:true,parm:true,ched:false},
+  pesto_chicken:{t:"Pesto Chicken Red Onion",s:"pesto",x:["chicken","onion"],pec:true,parm:true,ched:false},
+  bianca_aglio:{t:"Bianca Aglio",s:"white",x:["garlic","basil"],pec:true,parm:true,ched:false},
+  white_pie:{t:"White Pie",s:"oil",x:["fmozz","ricotta"],pec:false,parm:false,ched:false},
+  white_fire:{t:"White Fire",s:"oil",x:["fmozz","ricotta","honey"],pec:false,parm:false,ched:false},
+  fungus:{t:"Fungus",s:"oil",x:["shroom"],pec:true,parm:true,ched:false},
+  bbq_classic:{t:"Classic BBQ Chicken",s:"bbq",x:["chicken","onion","cilantro"],pec:true,parm:false,ched:true},
+  kc_clucker:{t:"Kansas City Clucker",s:"bbq",x:["chicken","onion","cilantro","bacon"],pec:true,parm:false,ched:true},
+  mortadella_burrata:{t:"Mortadella & Burrata",s:"oil",x:["mortadella","burrata"],pec:true,parm:true,ched:false},
+  potato_bianca:{t:"Rosemary/Potato Bianca",s:"oil",x:["potato"],pec:true,parm:true,ched:false}
+};
+const PRESET_LISTS={
+  classic_cheese:["cheese"],
+  classic_ny:["cheese","pep","jeff_fav","kaelynn_fav","bryants_classic","sweet_spicy","sausage_combo","margherita"],
+  bbq_crowd:["cheese","pep","bbq_classic","kc_clucker","white_pie","white_fire","pep_ricotta","cheese"],
+  roman_feast:["mortadella_burrata","potato_bianca","margherita","sausage_combo","sweet_spicy","mortadella_burrata"],
+  meat_spicy:["double_pep_honey","meatza","sweet_spicy","pep","kc_clucker","pep_ricotta"],
+  veggie_white:["bianca_aglio","white_pie","white_fire","fungus","pesto_fmozz","margherita"]
+};
+let pieSelections=[];
+const customPies=[];
+const customSauce=document.getElementById("customSauce");
+const customDialog=document.getElementById("customPie");
+const choices=document.getElementById("customChoices");
+let draftLevel=1;
+function draftAmount(j){
+  draftLevel=j;
+  const grams=SAUCES.find(s=>s.id===customSauce.value)?.g||0;
+  customDialog.querySelector(".blu").disabled=!customSauce.value;
+  const el=document.getElementById("draftAmount");
+  el.querySelector("output").textContent=!customSauce.value?"Select sauce":levels[j]+" · "+portion(grams,j)+" g";
+  el.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===j)));
+}
+customSauce.addEventListener("change",()=>draftAmount(draftLevel));
+
+function editCustom(idx,fresh=false){
+  const source=fresh?null:pieSelections[idx]==="custom"?customPies[idx]:PIE_TYPES[pieSelections[idx]];
+  const origin=fresh?"":pieSelections[idx]==="custom"?source?.origin:source?pieSelections[idx]:"";
+  customDialog.dataset.idx=idx;
+  customDialog.dataset.origin=origin||"";
+  byId("customTitle").textContent="Customize #"+(idx+1)+(origin?" · "+PIE_TYPES[origin].t:"");
+  const saved=source?.x||[];
+  const cheeses=source?ingredients(source):["mozz","pec"];
+  customSauce.replaceChildren();
+  SAUCES.filter(inStock).forEach(s=>customSauce.add(new Option(s.name,s.id)));
+  if(source)customSauce.value=source.s;
+  if(!customSauce.value){
+    customSauce.prepend(new Option(customSauce.options.length?"Choose a new sauce":"No sauces available",""));
+    customSauce.value="";
+  }
+  function checklist(title,items,group,selected){
+    const rows=items.filter(inStock).map(t=>{
+      const double=selected.filter(id=>id===t.id).length>1;
+      const half=origin&&PIE_TYPES[origin].s==="bbq"&&t.id==="mozz";
+      return `<label><input type="checkbox" name="${group}" value="${t.id}" ${selected.includes(t.id)?"checked":""}><span>${t.name}</span><small>${half?"½ · "+Math.round(t.g/2):t.g}g</small></label>`+
+      (double?`<label><input type="checkbox" name="${group}" value="${t.id}" checked><span>Second portion · ${t.name}</span><small>${t.g}g</small></label>`:"");
+    }).join("");
+    return rows?`<fieldset><legend class="cat-hdr">${title}</legend><div class="cp-grid">${rows}</div></fieldset>`:"";
+  }
+
+  choices.innerHTML=checklist("🧀 Cheese Blend",CHEESES,"cheese",cheeses)+
+    [...new Set(TOPS.map(t=>t.cat))].map(cat=>checklist(cat,TOPS.filter(t=>t.cat===cat),"topping",saved)).join("");
+  choices.insertAdjacentHTML("afterbegin",`<div class="amount" style="border:none;padding:0" id="draftAmount">
+    <div class="amount-label">Sauce amount <output aria-live="polite"></output></div>
+    <div class="segments" role="group" aria-label="Custom sauce amount">${levels.map((name,j)=>`<button type="button" onclick="draftAmount(${j})">${name}</button>`).join("")}</div></div>`);
+  if(source&&missing(source).length)choices.insertAdjacentHTML("afterbegin",`<p class="warning">Saving removes out-of-stock ingredients: ${missing(source).map(short).join(", ")}. Review this build first.</p>`);
+  draftAmount(fresh?1:amounts[idx]??1);
+  customDialog.showModal();
+  choices.scrollTop=0;
+}
+function saveCustom(){
+  const idx=Number(customDialog.dataset.idx);
+  const checked=group=>Array.from(choices.querySelectorAll(`input[name="${group}"]:checked`),el=>el.value);
+  if(!customSauce.value){customSauce.focus();return}
+  const origin=customDialog.dataset.origin;
+  amounts[idx]=draftLevel;
+  customPies[idx]={origin,t:origin?PIE_TYPES[origin].t+" (Modified)":"Custom",s:customSauce.value,cheeses:checked("cheese"),x:checked("topping")};
+  customDialog.close();
+  pieSelections[idx]="custom";
+  syncFromPieSelections();
+  document.querySelectorAll(".pie-sel")[idx].focus({preventScroll:true});
+}
+let assign={}, plan=[];
+// Cook Mode with Native WakeLock + Lightweight Canvas Stream Fallback
+let cookOn=false, wakeLock=null, keepVid=null, keepStream=null;
+async function toggleCook(){
+  const btn=document.getElementById("cookBtn");
+  if(cookOn){
+    cookOn=false;
+    btn.classList.remove("cook-on");
+    btn.textContent="☀️ Cook Mode";
+    if(wakeLock){try{await wakeLock.release();}catch(e){} wakeLock=null;}
+    if(keepVid){keepVid.pause();keepVid.srcObject=null;keepVid.remove();keepVid=null;}
+    if(keepStream){keepStream.getTracks().forEach(t=>t.stop());keepStream=null;}
+    toast("🌙 Cook Mode off");
+    return;
+  }
+  cookOn=true;
+  btn.classList.add("cook-on");
+  btn.textContent="☀️ Cook On";
+  let locked=false;
+  if("wakeLock" in navigator){
+    try{wakeLock=await navigator.wakeLock.request("screen");locked=true;}catch(e){}
+  }
+  if(!locked){
+    try{
+      const c=document.createElement("canvas");
+      c.width=2;c.height=2;
+      c.getContext("2d").fillRect(0,0,1,1);
+      keepStream=c.captureStream(1);
+      keepVid=document.createElement("video");
+      keepVid.muted=true;keepVid.playsInline=true;keepVid.loop=true;
+      keepVid.style.cssText="position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none";
+      keepVid.srcObject=keepStream;
+      document.body.appendChild(keepVid);
+      await keepVid.play();
+    }catch(e){}
+  }
+  toast("☀️ Screen awake enabled");
+}
+document.addEventListener("visibilitychange",async()=>{
+  if(cookOn && document.visibilityState==="visible" && "wakeLock" in navigator && !wakeLock){
+    try{wakeLock=await navigator.wakeLock.request("screen");}catch(e){}
+  }
+});
+
+const byId=id=>document.getElementById(id);
+const originalPage="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const inventory=JSON.parse(byId("inventory").textContent);
+const storageKey="pizza23:"+inventory.version;
+const mobileView=()=>inventory.mobile||matchMedia("(max-width:959px)").matches;
+const defaultMessage="After making sure everything looks good, press the save PDF button at the bottom. That will generate a PDF that I would like you to send back to me. I'm really looking forward to our PIZZA PARTY!!! - Nona";
+const messageKey=storageKey+":message";
+const partyText=byId("partyText");
+partyText.value=inventory.message??defaultMessage;
+try{partyText.value=localStorage.getItem(messageKey)??partyText.value}catch{}
+function saveMessage(){
+  if(!admin())return;
+  byId("partyNote").textContent=partyText.value;
+  try{localStorage.setItem(messageKey,partyText.value);byId("messageStatus").textContent="Saved on this device."}
+  catch{byId("messageStatus").textContent="Session only. Export to keep this message."}
+}
+function reviewOrder(){
+  byId("partyNote").textContent=partyText.value;
+  const crust=crustInfo();
+  byId("orderInfo").textContent=numPies+(numPies===1?" pizza":" pizzas")+" · "+crust.style+" · "+crust.dim;
+  byId("orderList").innerHTML=plan.map(p=>`<article><strong>#${p.n} · ${p.t}</strong>${
+    p.issue?`<p class="warning">${p.issue}. Update this pizza before saving.</p>`:
+    `<p>${p.s} · ${levels[level(p)]} sauce</p><p>${p.base.map(c=>p.split&&c==="Mozzarella"?"½ Mozzarella":c).join(", ")||"No base cheese"}</p>${p.extras.length?`<p>${p.extras.join(", ")}</p>`:""}`}</article>`).join("")||"<p>Choose individual pizzas before saving your order.</p>";
+}
+const allItems=[...SAUCES,...CHEESES,...TOPS];
+let storageWarning=false;
+function readStock(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(storageKey));
+    if(Array.isArray(saved))return new Set(saved);
+  }catch(e){storageWarning=true}
+  return new Set(inventory.out);
+}
+let out=readStock();
+const admin=()=>document.body.classList.contains("advanced");
+const available=id=>!out.has(id)&&!(id==="extraMozz"&&out.has("mozz"));
+const inStock=item=>available(item.id);
+const ingredients=it=>it.cheeses??CHEESES.filter(c=>c.id==="mozz"||(c.id==="pec"?it.pec!==false:it[c.id])).map(c=>c.id);
+const missing=it=>[...new Set([it.s,...ingredients(it),...it.x].filter(id=>!available(id)))];
+const valid=k=>!!PIE_TYPES[k]&&!missing(PIE_TYPES[k]).length;
+const safeKey=k=>valid(k)?k:"pending";
+function toggleAdvanced(){
+  if(admin())return setMode(false);
+  byId("pin").value=byId("pinError").textContent="";
+  byId("lock").showModal();
+}
+function unlock(e){
+  e.preventDefault();
+  if(byId("pin").value!=="5362"){
+    byId("pinError").textContent="That code didn’t match. Please try again.";
+    byId("pin").select();return;
+  }
+  byId("lock").close();setMode(true);
+}
+byId("lock").onclose=()=>byId("pin").value="";
+function setMode(on){
+  document.body.classList.toggle("advanced",on);
+  byId("pizzaKey").setAttribute("aria-pressed",String(on));
+  document.querySelectorAll(".adminKey").forEach(btn=>{
+    btn.setAttribute("aria-expanded",String(on));btn.textContent=on?"Admin ▴":"Admin ▾";
+  });
+  if(!on&&cookOn)toggleCook();
+  if(document.querySelector("#tab-menu.active")||(!on&&document.querySelector("#tab-dough.active,#tab-sauce.active,#tab-toppings.active")))
+    goTab("setup",document.querySelector("nav button[onclick*='setup']"));
+  recalc();
+}
+addEventListener("pageshow",e=>{if(e.persisted&&admin())setMode(false)});
+function downloadFile(blob,name){
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+function publish(){
+  if(!admin())return;
+  const data=JSON.stringify({version:Date.now(),mobile:true,message:partyText.value,out:allItems.filter(i=>out.has(i.id)).map(i=>i.id)}).replace(/</g,"\\u003c");
+  const html=originalPage.replace(byId("inventory").outerHTML,
+    ()=>byId("inventory").outerHTML.replace(byId("inventory").textContent,()=>data))
+    .replace(/<style>[\s\S]*?<\/style>/,css=>css.replaceAll("min-width:960px","max-width:0px").replaceAll("max-width:959px","min-width:0px"))
+    .replace(/href="blob:[^"]+"/,'href=""');
+  downloadFile(new Blob([html],{type:"text/html"}),"pizzacalc-customer.html");
+}
+function restoreStock(){
+  if(admin()&&confirm("Restore all ingredients to available?")){out.clear();saveStock()}
+}
+function saveStock(){
+  try{localStorage.setItem(storageKey,JSON.stringify([...out]));storageWarning=false}catch(e){storageWarning=true}
+  refreshStock();
+}
+function refreshStock(){
+  if(plan.length){
+    if(valid("cheese"))pieSelections=pieSelections.map(k=>k==="pending"?"cheese":k);
+    syncFromPieSelections();
+  }else recalc();
+}
+addEventListener("storage",e=>{
+  if(e.key!==storageKey&&e.key!==null)return;
+  out=readStock();customDialog.close();byId("picker").close();refreshStock();
+});
+function decorateStock(id,items){
+  byId(id).querySelectorAll(".row-item").forEach((row,i)=>{
+    const item=items[i],blocked=!inStock(item);
+    if(!admin()&&blocked){row.remove();return}
+    row.classList.toggle("out",blocked);
+    if(blocked)row.querySelectorAll("button").forEach(b=>b.disabled=true);
+    if(admin()){
+      const box=document.createElement("input");
+      box.type="checkbox";box.className="stockBox desk-only";
+      box.title="Out of Stock: "+stripE(item.name);box.setAttribute("aria-label",box.title);
+      box.checked=blocked;
+      if(item.id==="extraMozz"&&out.has("mozz")){box.disabled=true;box.title="Restore Mozzarella first"}
+      box.onchange=()=>{
+        if(!admin())return;
+        if(box.checked)out.add(item.id);else out.delete(item.id);
+        saveStock();
+      };
+      row.append(box);
+    }else if(item.id==="ched"&&!item.p&&!SAUCES[4].p)row.remove();
+  });
+}
+function blockedOrder(){
+  return plan.some(p=>p.issue)||allItems.some(i=>i.p&&!inStock(i));
+}
+function permit(){
+  if(!blockedOrder())return true;
+  alert("Please correct the flagged pizzas before exporting.");return false;
+}
+function stockUI(){
+  decorateStock("sauceList",SAUCES);decorateStock("cheeseList",CHEESES);decorateStock("topList",TOPS);
+  const problems=plan.filter(p=>p.issue).map(p=>"#"+p.n);
+  byId("issues").textContent=(storageWarning?"Storage unavailable. Changes may not persist. ":"")+
+    (problems.length?"Choose or customize pizzas "+problems.join(", ")+" before exporting.":"");
+  for(const opt of byId("presetSel").options){
+    const list=PRESET_LISTS[opt.value];
+    if(list){
+      opt.disabled=list.slice(0,numPies).some(k=>!valid(k));
+      opt.dataset.label??=opt.textContent;
+      opt.textContent=opt.disabled?"Unavailable · "+opt.dataset.label:opt.dataset.label;
+      opt.hidden=opt.disabled&&!opt.selected;
+    }
+  }
+  const signature=JSON.stringify([...out]);
+  if(byId("menuContent").dataset.stock!==signature){
+    renderMenu();byId("menuContent").dataset.stock=signature;
+  }
+}
+
+function goTab(id,el){
+  window.scrollTo(0,0);
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById("tab-"+id).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  el.classList.add("active");
+}
+function stripE(s){return s.replace(/^[^\w]+/,"").trim();}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000);}
+function areaSqIn(){
+  const sh=document.getElementById("shapeSel").value;
+  if(sh==="round_in"){const d=parseFloat(document.getElementById("diamIn").value)||16;return Math.PI*Math.pow(d/2,2);}
+  const l=parseFloat(document.getElementById("lenIn").value)||14, w=parseFloat(document.getElementById("widIn").value)||10;
+  return sh==="rect_in"?l*w:(l/2.54)*(w/2.54);
+}
+function onShape(){
+  const sh=document.getElementById("shapeSel").value;
+  document.getElementById("roundFld").style.display=sh==="round_in"?"block":"none";
+  document.getElementById("rectFld").style.display=sh==="round_in"?"none":"block";
+  document.getElementById("rectLbl").textContent=sh==="rect_cm"?"📏 Length × Width (cm)":"📏 Length × Width (in)";
+  recalc();
+}
+function markCustom(){
+  document.getElementById("styleSel").value="custom";
+  document.getElementById("styleHint").textContent="Custom formula";
+  document.getElementById("tfHint").textContent="Custom (g/in²)";
+}
+let recipeStyle="ny", batchRows=[];
+function applyStyle(){
+  const k=document.getElementById("styleSel").value;
+  if(k==="custom"||!STYLES[k])return;
+  recipeStyle=k;
+  const s=STYLES[k];
+  document.getElementById("styleHint").textContent=s.hint;
+  document.getElementById("tfHint").textContent=s.tfH;
+  document.getElementById("shapeSel").value=s.shape;
+  document.getElementById("diamIn").value=s.d;
+  document.getElementById("lenIn").value=s.l;
+  document.getElementById("widIn").value=s.w;
+  document.getElementById("tfIn").value=s.tf.toFixed(2);
+  dSt={malt:0,two:s.two,f1:s.f1,p1:s.p1,f2:s.f2,p2:s.p2,wat:s.wat,slt:s.slt,yst:s.yst,sug:s.sug,oil:s.oil};
+  SAUCES.forEach(x=>x.g=Math.round(s.sc*x.r));
+  CHEESES[0].g=s.mz;CHEESES[1].g=s.pc;CHEESES[2].g=s.pm;CHEESES[3].g=Math.round(s.mz*.5);
+  onShape();
+}
+function stepPies(d){
+  numPies=Math.max(1,Math.min(50,numPies+d));
+  document.getElementById("pieDisp").textContent=numPies;
+  if(pieSelections.length>0){
+    const pr=document.getElementById("presetSel").value;
+    const baseList=PRESET_LISTS[pr]||["cheese"];
+    while(pieSelections.length<numPies)pieSelections.push(safeKey(baseList[pieSelections.length%baseList.length]));
+    pieSelections.length=numPies;amounts.length=numPies;customPies.length=numPies;
+    syncFromPieSelections();
+  }else{
+    SAUCES.forEach((s,i)=>s.p=i===0?numPies:0);
+    CHEESES[0].p=numPies;CHEESES[1].p=numPies;
+    syncBBQ();recalc();
+  }
+}
+function syncBBQ(){
+  const bbqS=SAUCES.find(s=>s.id==="bbq");
+  const b=bbqS?bbqS.p:0;
+  if(b>0){
+    TOPS.find(t=>t.id==="chicken").p=b;
+    TOPS.find(t=>t.id==="cilantro").p=b;
+    const on=TOPS.find(t=>t.id==="onion");if(on.p<b)on.p=b;
+    CHEESES[3].p=b;CHEESES[0].p=numPies;
+  }else{CHEESES[3].p=0;}
+}
+function syncFromPieSelections(){
+  TOPS.forEach(t=>t.p=0);
+  SAUCES.forEach(s=>s.p=0);
+  CHEESES.forEach(c=>c.p=0);
+  assign={};
+  plan=[];
+  for(let i=0;i<numPies;i++){
+    const key=pieSelections[i]||"cheese";
+    const it=key==="custom"?{...PIE_TYPES.cheese,t:"Custom",...customPies[i]}:PIE_TYPES[key]||PIE_TYPES.cheese;
+    const pn=i+1;
+    const issue=key==="pending"?"Choose an available pizza":missing(it).length?"Out of stock: "+missing(it).map(short).join(", "):"";
+    if(issue){
+      plan.push({n:pn,key,t:key==="pending"?"Choose pizza":it.t,issue});continue;
+    }
+    const sc=SAUCES.find(s=>s.id===it.s);
+    if(sc)sc.p++;
+    const blend=CHEESES.filter(c=>key==="custom"
+      ?it.cheeses.includes(c.id)
+      :c.id==="mozz"||(c.id==="pec"?it.pec!==false:it[c.id]));
+    blend.forEach(c=>{
+      c.p++;
+      (assign[c.id]??=[]).push("#"+pn);
+    });
+    const counts={};
+    it.x.forEach(id=>{
+      counts[id]=(counts[id]||0)+1;
+      const tp=TOPS.find(z=>z.id===id);
+      if(tp){
+        tp.p++;
+        const lbl=counts[id]>1?"#"+pn+" (2x)":"#"+pn;
+        const arr=assign[id]=assign[id]||[];
+        if(counts[id]>1 && arr[arr.length-1]==="#"+pn)arr[arr.length-1]=lbl;
+        else arr.push(lbl);
+      }
+    });
+    const displayTops=[];
+    Object.entries(counts).forEach(([id,cnt])=>{
+      const nm=stripE(TOPS.find(z=>z.id===id).name);
+      displayTops.push(cnt>1?cnt+"x "+nm:nm);
+    });
+    const base=blend.map(c=>stripE(c.name)),extras=displayTops.slice();
+    if(key==="custom")displayTops.unshift(...(blend.length?blend.map(c=>stripE(c.name)):["No base cheese"]));
+    if(key==="fungus")displayTops.push("Mozzarella","Pecorino Romano","Grated Parmesan");
+    plan.push({split:PIE_TYPES[it.origin||key]?.s==="bbq",sId:it.s,cheeses:blend.map(c=>c.id),counts,base,extras,n:pn,key:key,t:it.t,s:sc?stripE(sc.name):"Classic Tomato",x:displayTops});
+  }
+  recalc();
+}
+function applyPreset(){
+  customPies.length=0;
+  amounts.length=0;
+  const pr=document.getElementById("presetSel").value;
+  if(pr==="none"){
+    pieSelections=[];
+    TOPS.forEach(t=>t.p=0);SAUCES.forEach(s=>s.p=0);
+    CHEESES[0].p=numPies;CHEESES[1].p=numPies;CHEESES[2].p=0;CHEESES[3].p=0;
+    assign={};plan=[];
+    SAUCES[0].p=numPies;
+    recalc();
+    return;
+  }
+  const T=PRESET_LISTS[pr]||PRESET_LISTS.classic_ny;
+  pieSelections=[];
+  for(let i=0;i<numPies;i++)pieSelections.push(safeKey(T[i%T.length]));
+  syncFromPieSelections();
+}
+function manualAssign(){
+  if(pieSelections.length>0)return;
+  assign={};let c=0;
+  TOPS.forEach(t=>{if(t.p>0){assign[t.id]=[];for(let k=0;k<Math.min(t.p,numPies);k++)assign[t.id].push("#"+(((c+k)%numPies)+1));c=(c+t.p)%numPies;}});
+}
+const shortName={
+ tomato:"Tomato",white:"Bianca",pesto:"Pesto",oil:"Olive oil",bbq:"KC BBQ",
+ mozz:"Mozz",pec:"Pec",parm:"Parm",ched:"Cheddar",pep:"Pepperoni",chicken:"Chicken",
+ sausage:"Sausage",peppers:"Peppers",olives:"Olives",basil:"Basil",cilantro:"Cilantro",
+ jalapeno:"Jalapeños",garlic:"Garlic",burrata:"Burrata",fmozz:"Fresh mozz",extraMozz:"Extra mozz",ricotta:"Ricotta",
+ balsamic:"Balsamic",honey:"Hot honey"
+};
+const short=id=>shortName[id]||stripE(TOPS.find(t=>t.id===id).name);
+const finishes=new Set(["basil","cilantro","burrata","ricotta","balsamic","honey","mortadella"]);
+
+function describe(it){
+  const names=ids=>ids.map(id=>stripE(allItems.find(i=>i.id===id).name).replace(/ \((post-bake|drizzle)\)/,"")).join(", ");
+  const topping=post=>[...new Set(it.x)].filter(id=>finishes.has(id)===post)
+    .map(id=>(it.x.filter(x=>x===id).length>1?"Double ":"")+names([id])).join(", ");
+  return [names([it.s])+" · "+names(ingredients(it)),topping(false),topping(true)?"Post-bake: "+topping(true):""];
+}
+function menuData(){
+  return Object.entries(PIE_TYPES).filter(([k])=>valid(k)).map(([key,it])=>({key,title:it.t,lines:describe(it)}));
+}
+function menuGroups(){
+  return [["Available Sauces",SAUCES],["Available Cheeses",CHEESES],["Available Toppings",TOPS]]
+    .map(([title,items])=>[title,items.filter(inStock).map(t=>stripE(t.name)).join("  ·  ")||"None available"]);
+}
+function renderMenu(){
+  const dishes=menuData();
+  byId("menuContent").innerHTML="<h2>Specialty Pizzas</h2>"+
+    (dishes.map(d=>`<article><h3>${d.title}</h3>${d.lines.map((line,i)=>line?`<p class="${i===2?"finish":""}">${line}</p>`:"").join("")}</article>`).join("")||"<p>No specialties available today.</p>")+
+    menuGroups().map(([title,list])=>`<h2>${title}</h2><p>${list}</p>`).join("");
+}
+function pick(idx){
+  const list=byId("pickList");
+  list.innerHTML=`<button data-key="custom">Custom<small>Build your own pizza</small></button>`+
+    menuData().map(d=>`<button data-key="${d.key}" aria-current="${pieSelections[idx]===d.key}">${d.title}<small>${d.lines.slice(1).filter(Boolean).join(" · ")||d.lines[0]}</small></button>`).join("");
+  list.onclick=e=>{
+    const key=e.target.closest("button")?.dataset.key;if(!key)return;
+    byId("picker").close();
+    if(key==="custom")return editCustom(idx,!!customPies[idx]?.origin||pieSelections[idx]!=="custom");
+    if(!valid(key))return;
+    pieSelections[idx]=key;delete customPies[idx];syncFromPieSelections();
+    document.querySelectorAll(".pie-sel")[idx].focus({preventScroll:true});
+  };
+  byId("picker").showModal();list.scrollTop=0;
+}
+
+const amounts=[],levels=["Light","Normal","Heavy"];
+function level(p){return amounts[p.n-1]??1}
+const portion=(grams,j)=>Math.round(grams*[.75,1,1.25][j]);
+function sauceGrams(p){
+  const grams=SAUCES.find(s=>s.id===p.sId).g;
+  return portion(grams,level(p));
+}
+function sauceTotal(s){
+  return plan.length?plan.filter(p=>p.sId===s.id).reduce((a,p)=>a+sauceGrams(p),0):s.g*s.p;
+}
+function sauceDetail(s){
+  const pies=plan.filter(p=>p.sId===s.id);
+  if(!pies.some(p=>level(p)!==1))return s.p+" x "+s.g+" g";
+  return levels.map((label,j)=>{
+    const n=pies.filter(p=>level(p)===j).length;
+    return n?n+" "+label:"";
+  }).filter(Boolean).join(" / ");
+}
+function crustInfo(){
+ const val=id=>document.getElementById(id).value;
+ const shape=val("shapeSel");
+ return {style:(val("styleSel")==="custom"?"Custom / ":"")+STYLES[recipeStyle].name,
+ dim:shape==="round_in"?(+val("diamIn")||16)+" in round":(+val("lenIn")||14)+" x "+(+val("widIn")||10)+(shape==="rect_cm"?" cm":" in")+" pan"};
+}
+function recalc(){
+  if(!plan.length)allItems.forEach(item=>{if(!inStock(item))item.p=0});
+  const a=areaSqIn(),tf=parseFloat(document.getElementById("tfIn").value)||2.32,bg=Math.round(a*tf),totD=bg*numPies;
+  document.getElementById("areaBdg").textContent=a.toFixed(1)+" in²";
+  document.getElementById("areaHint").textContent=a.toFixed(1)+" sq in surface";
+  document.getElementById("totDoughHint").textContent=totD.toLocaleString()+" g total dough";
+
+  document.getElementById("ballValM").textContent=bg+" g";
+  document.getElementById("ballSubM").textContent=(bg/28.3495).toFixed(1)+" oz each • "+numPies+" balls";
+  document.getElementById("ballValD").textContent=bg+" g";
+  document.getElementById("ballSubD").textContent=(bg/28.3495).toFixed(1)+" oz • "+Math.round(a)+" in²";
+  document.getElementById("totDoughBdg").textContent=totD.toLocaleString()+" g";
+  const totP=100+dSt.wat+dSt.slt+dSt.yst+dSt.sug+dSt.malt+dSt.oil, fl=totD/(totP/100);
+  document.getElementById("totPct").textContent=totP.toFixed(1)+"%";
+  document.getElementById("totFlour").textContent=Math.round(fl).toLocaleString()+" g";
+  const dRows=[];
+  if(dSt.two){dRows.push({p:dSt.p1,k:"p1",n:dSt.f1,g:fl*dSt.p1/100});dRows.push({p:dSt.p2,k:"p2",n:dSt.f2,g:fl*dSt.p2/100,ro:true});}
+  else{dRows.push({p:100,k:"p1",n:dSt.f1,g:fl,ro:true});}
+  dRows.push({p:dSt.wat,k:"wat",n:"💧 Water",g:fl*dSt.wat/100},{p:dSt.slt,k:"slt",n:"🧂 Salt",g:fl*dSt.slt/100},{p:dSt.yst,k:"yst",n:"🦠 Yeast",g:fl*dSt.yst/100},{p:dSt.sug,k:"sug",n:"🍬 Sugar",g:fl*dSt.sug/100},{p:dSt.malt,k:"malt",n:"🌾 Malt",g:fl*dSt.malt/100},{p:dSt.oil,k:"oil",n:"🫒 Olive Oil",g:fl*dSt.oil/100});
+  batchRows=dRows;
+  const list=document.getElementById("doughList");
+  if(list.contains(document.activeElement)){
+    list.querySelectorAll(".ri-wt").forEach((el,i)=>{const g=dRows[i].g;el.textContent=(g>=100?Math.round(g).toLocaleString():g.toFixed(1))+" g";});
+    const fixed=dRows.find(r=>r.ro);
+    if(fixed)list.querySelector(".ri-sub").textContent=fixed.p.toFixed(1)+"%";
+  }else list.innerHTML=dRows.map(r=>`<div class="row-item"><div class="ri-info"><div class="ri-name">${r.n}</div></div><div class="ri-ctrl">${r.ro?`<span class="ri-sub">${r.p.toFixed(1)}%</span>`:`<span class="pct-wrap"><input class="pct-in" aria-label="${stripE(r.n)} percent" type="number" min="0" step=".05" value="${r.p}" onchange="this.value=dSt['${r.k}']" oninput="updPct('${r.k}',this.value)"><span class="pct-sym">%</span></span>`}<div class="ri-wt">${r.g>=100?Math.round(r.g).toLocaleString():r.g.toFixed(1)} g</div></div></div>`).join("");
+  const sSum=SAUCES.reduce((a,b)=>a+b.p,0),sb=document.getElementById("sauceBdg");
+  sb.className=sSum===numPies?"bdg ok":"bdg wrn";
+  sb.textContent=(sSum===numPies?"✓ ":"⚠️ ")+sSum+" / "+numPies+" pies";
+  document.getElementById("sauceList").innerHTML=SAUCES.map((s,i)=>`<div class="row-item"><div class="ri-info"><div class="ri-name">${s.name}</div><div class="ri-sub">${s.g}g normal${plan.some(p=>p.sId===s.id&&level(p)!==1)?" · "+sauceDetail(s):""}</div></div><div class="ri-ctrl"><button class="mini-btn" onclick="stepS(${i},-1)">−</button><div class="mini-cnt">${s.p}</div><button class="mini-btn" onclick="stepS(${i},1)">+</button><div class="ri-wt">${sauceTotal(s).toLocaleString()} g</div></div></div>`).join("");
+  const bbqS=SAUCES.find(s=>s.id==="bbq");
+  const bbqP=bbqS?bbqS.p:0;
+  document.getElementById("cheeseList").innerHTML=CHEESES.map((c,i)=>{
+    const tot=cheeseWeight(c);
+    return`<div class="row-item"><div class="ri-info"><div class="ri-name">${c.name}</div><div class="ri-sub">${c.g}g / pie</div>${blendPies(c)?`<div class="ri-pies">Pies: ${blendPies(c)}</div>`:""}</div><div class="ri-ctrl"><button class="mini-btn" onclick="stepC(${i},-1)">−</button><div class="mini-cnt">${c.p}</div><button class="mini-btn" onclick="stepC(${i},1)">+</button><div class="ri-wt">${tot.toLocaleString()} g</div></div></div>`;
+  }).join("");
+  manualAssign();
+  let act=0, lastCat="", topHtml="";
+  TOPS.forEach((t,i)=>{
+    if(t.cat!==lastCat){
+      topHtml+=`<div class="cat-hdr">${t.cat}</div>`;
+      lastCat=t.cat;
+    }
+    if(t.p>0)act++;
+    const on=assign[t.id]&&t.p>0?"Pies: "+assign[t.id].join(", "):"";
+    topHtml+=`<div class="row-item"><div class="ri-info"><div class="ri-name">${t.name}</div><div class="ri-sub">${t.g}g / pie</div>${on?`<div class="ri-pies">${on}</div>`:""}</div><div class="ri-ctrl"><button class="mini-btn" onclick="stepT(${i},-1)">−</button><div class="mini-cnt">${t.p}</div><button class="mini-btn" onclick="stepT(${i},1)">+</button><div class="ri-wt">${Math.round(t.g*t.p).toLocaleString()} g</div></div></div>`;
+  });
+  document.getElementById("topList").innerHTML=topHtml;
+  document.getElementById("topBdg").textContent=act+" active";
+  const pl=document.getElementById("piesList");
+  document.getElementById("ticketBar").hidden=!plan.length;
+  reviewOrder();
+  if(plan.length){
+    document.getElementById("piesBdg").textContent=plan.length+" Pies (Editable)";
+    pl.innerHTML=plan.map((p,idx)=>`<div class="pie-box ${p.issue?"conflict":""}">
+      <div class="pie-top"><span class="pie-n">Pizza #${p.n}</span><span class="pie-s">${p.issue?"Needs attention":p.s+(level(p)!==1?" · "+levels[level(p)]:"")}</span></div>
+      <button class="pie-choice pie-sel" aria-haspopup="dialog" onclick="pick(${idx})">${p.t}</button>
+      ${p.issue?`<p class="warning">${p.issue}</p>`:`<div class="pie-ls">${p.x.length?p.x.join(" • "):p.base.join(" • ")}</div>`}
+      <button class="pie-edit" onclick="editCustom(${idx})">Customize</button></div>`).join("");
+  }else{
+    document.getElementById("piesBdg").textContent="Manual Mode";
+    pl.innerHTML=`<div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:.82rem;color:var(--mut)">Select a Party Preset above or initialize individual pie dropdowns to customize each pizza.</span><button class="blu" style="padding:6px 12px;font-size:.78rem" onclick="initPieBuilder()">Customize Individual Pies</button></div>`;
+  }
+  stockUI();
+}
+function initPieBuilder(){
+  amounts.length=0;
+  document.getElementById("presetSel").value="classic_cheese";
+  pieSelections=Array(numPies).fill(safeKey("cheese"));
+  syncFromPieSelections();
+}
+function updPct(k,v){dSt[k]=Math.max(0,parseFloat(v)||0);if(k==="p1"&&dSt.two)dSt.p2=Math.max(0,+(100-dSt.p1).toFixed(2));markCustom();recalc();}
+function stepS(i,d){SAUCES[i].p=Math.max(0,Math.min(numPies,SAUCES[i].p+d));if(SAUCES[i].id==="bbq")syncBBQ();document.getElementById("presetSel").value="none";pieSelections=[];plan=[];recalc();}
+function stepC(i,d){CHEESES[i].p=Math.max(0,Math.min(numPies,CHEESES[i].p+d));recalc();}
+function stepT(i,d){TOPS[i].p=Math.max(0,Math.min(numPies*2,TOPS[i].p+d));document.getElementById("presetSel").value="none";pieSelections=[];plan=[];recalc();}
+function blendPies(c){
+  return plan.length && assign[c.id]?.length===c.p ? assign[c.id].join(", ") : "";
+}
+function cheeseWeight(c){
+  // Only preset BBQ pies split mozzarella with cheddar; custom sauce never changes cheese.
+  const bbq=c.id==="mozz"?Math.min(c.p,plan.length?plan.filter(p=>p.split&&p.cheeses.includes("mozz")).length:SAUCES.find(s=>s.id==="bbq").p):0;
+  return Math.round(c.g*(c.p-bbq*.5));
+}
+function kitchenPDF(mm,printView=false){
+  if(blockedOrder())return null;
+  const roll=mm>0, width=roll?Math.round(mm*72/25.4):612;
+  const margin=roll?(mm===58?15:16):36, available=width-2*margin;
+  const size=roll?(mm===58?9:10):12;
+  const pages=[],allTickets=[];
+  let tickets=[],height=margin*2;
+  function flush(){
+    if(!tickets.length)return;
+    const h=roll?height:792;
+    let y=h-margin,stream="";
+    for(const ticket of tickets){
+      for(const row of ticket){
+        y-=row.step;
+        if(row.text){
+          const str=row.text.replace(/[^\x20-\x7e]/g,c=>c.charCodeAt(0)<=255?"\\"+c.charCodeAt(0).toString(8).padStart(3,"0"):"").replace(/[()]/g,"\\$&");
+          stream+=`BT /${row.bold?"B":"R"} ${row.pt} Tf ${margin} ${y} Td (${str}) Tj ET\n`;
+        }else stream+=`[3 3] 0 d ${margin} ${y+5} m ${width-margin} ${y+5} l S\n`;
+      }
+    }
+    pages.push({h,stream});tickets=[];height=margin*2;
+  }
+  function add(rows){
+    const need=rows.reduce((a,r)=>a+r.step,0);
+    if(height+need>(roll?14000:792))flush();
+    tickets.push(rows);allTickets.push(rows);height+=need;
+  }
+  for(const pie of plan){
+    const rows=[];
+    function line(text,pt=size,bold=false){
+      const cap=Math.floor(available/(pt*.6));
+      let part="";
+      for(const word of text.split(/\s+/)){
+        if(part && part.length+1+word.length>cap){
+          rows.push({text:part,pt,bold,step:pt+3});part="";
+        }
+        part+=(part?" ":"")+word;
+      }
+      rows.push({text:part,pt,bold,step:pt+3});
+    }
+    if(pie.n===1){
+      const order=crustInfo();
+      line("CRUST: "+order.style,size+1,true);
+      line("SIZE: "+order.dim,size+1,true);
+      rows.push({step:14});
+    }
+    line(`PIZZA #${pie.n} OF ${plan.length}`,size+2,true);
+    line(pie.t,size+1,true);
+    function group(title,items){
+      line(title+":",size,true);
+      for(const item of items.length?items:["None"])line("- "+item,size,false);
+    }
+    group("Sauce",[short(pie.sId),levels[level(pie)]+" ("+sauceGrams(pie)+" g)"]);
+    const split=pie.split;
+    group("Cheese",pie.cheeses.map(id=>split&&id==="mozz"?"1/2 Mozz":short(id)));
+    const bake=[],post=[];
+    for(const [id,count] of Object.entries(pie.counts)){
+      (finishes.has(id)?post:bake).push((count>1?count+"x ":"")+short(id));
+    }
+    group("Toppings",bake);
+    group("Post-bake",post);
+    rows.push({step:roll?15:20});
+    add(rows);
+  }
+  flush();
+  if(printView)return {allTickets,margin,available,height:pages[0].h};
+  return packPDF(pages,width,"Courier");
+}
+function finishPrinting(){
+  document.body.classList.remove("printing-tickets");
+  document.getElementById("ticketPageStyle").textContent="";
+  document.getElementById("ticketPrint").replaceChildren();
+}
+window.addEventListener("afterprint",finishPrinting);
+function printKitchen(mm){
+  const root=document.getElementById("ticketPrint");
+  const {allTickets,margin,available,height}=kitchenPDF(mm,true);
+  root.replaceChildren();
+  root.style.width=available+"pt";
+  for(const rows of allTickets){
+    const ticket=document.createElement("article");
+    for(const row of rows){
+      const el=document.createElement("div");
+      if(row.text){
+        el.textContent=row.text;
+        el.style.fontSize=row.pt+"pt";
+        el.style.lineHeight=row.step+"pt";
+        el.style.fontWeight=row.bold?"bold":"normal";
+      }else{
+        el.style.borderBottom="1px dashed black";
+        el.style.marginBottom="5pt";
+        el.style.height=(row.step-5)+"pt";
+      }
+      ticket.append(el);
+    }
+    root.append(ticket);
+  }
+  const paper=mm?`${mm}mm ${Math.min(14000,height+6)}pt`:"letter";
+  document.getElementById("ticketPageStyle").textContent=`@page{size:${paper};margin:${margin}pt}`;
+  document.body.classList.add("printing-tickets");
+  document.getElementById("printHelp").hidden=false;
+  try{window.print()}catch(err){finishPrinting()}
+}
+function packPDF(pages,width,font){
+  // All stream data is ASCII, so string offsets equal byte offsets.
+  const obj=["<< /Type /Catalog /Pages 2 0 R >>","",
+    ...[font,font+"-Bold"].map(f=>`<< /Type /Font /Subtype /Type1 /BaseFont /${f} /Encoding /WinAnsiEncoding >>`)];
+  const refs=[];
+  for(const {h,stream} of pages){
+    const id=obj.length+1;
+    refs.push(id+" 0 R");
+    obj.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width} ${h}] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents ${id+1} 0 R >>`,
+      `<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
+  }
+  obj[1]=`<< /Type /Pages /Count ${pages.length} /Kids [${refs.join(" ")}] >>`;
+  let pdf="%PDF-1.4\n",xref="0000000000 65535 f \n";
+  obj.forEach((body,i)=>{
+    xref+=String(pdf.length).padStart(10,"0")+" 00000 n \n";
+    pdf+=`${i+1} 0 obj\n${body}\nendobj\n`;
+  });
+  pdf+=`xref\n0 ${obj.length+1}\n${xref}trailer\n<< /Size ${obj.length+1} /Root 1 0 R >>\nstartxref\n${pdf.length}\n%%EOF\n`;
+  return new Blob([pdf],{type:"application/pdf"});
+}
+
+function menuPDF(){
+  const pages=[],ink=".09 .16 .24",red=".66 .19 .09",gray=".28 .35 .41";
+  let stream="",y=0;
+  function text(x,top,str,size=11,b=false,color=ink){
+    const safe=String(str).replace(/[\\()]/g,"\\$&").replace(/[^\x20-\x7e]/g,c=>c.charCodeAt(0)<256?"\\"+c.charCodeAt(0).toString(8).padStart(3,"0"):"");
+    stream+=`BT ${color} rg /${b?"B":"R"} ${size} Tf ${x} ${792-top} Td (${safe}) Tj ET\n`;
+  }
+  function rule(top){stream+=`.79 .82 .84 RG .65 w 42 ${792-top} m 570 ${792-top} l S\n`;}
+  function startPage(){
+    if(stream)pages.push({h:792,stream});
+    stream="";
+    text(42,49,"Nona Jeff's Pizza Palace",23,true);
+    text(507,47,"M E N U",12,true,red);rule(63);
+    y=86;
+  }
+  const ctx=document.createElement("canvas").getContext("2d");
+  function fit(str,size,w){
+    ctx.font=size+"px Arial, sans-serif";
+    const lines=[];let line="";
+    for(const word of str.split(/\s+/)){
+      if(line&&ctx.measureText(line+" "+word).width>w){lines.push(line);line=""}
+      line+=(line?" ":"")+word;
+    }
+    if(line)lines.push(line);
+    return lines;
+  }
+  startPage();
+  text(42,y,"SPECIALTY PIZZAS",11,true,red);y+=22;
+  const dishes=menuData();
+  if(!dishes.length){text(42,y,"No specialties available today.");y+=24}
+  let bottom=y;
+  dishes.forEach(({title,lines},i)=>{
+    const mid=Math.ceil(dishes.length/2);
+    if(i===mid)y=108;
+    const x=i<mid?42:316;
+    text(x,y,title,11,true);y+=12;
+    for(const line of fit(lines.filter(Boolean).join("  ·  "),9,247)){
+      text(x,y,line,9,false,gray);y+=10.8;
+    }
+    y+=9;bottom=Math.max(bottom,y);
+  });
+  y=bottom+4;
+  const groups=menuGroups().map(([t,l])=>[t,fit(l,9.5,521)]);
+  if(y+groups.reduce((h,[t,ls])=>h+26+12*ls.length,0)>756)startPage();
+  else{rule(y-4);y+=15}
+  for(const [title,lines] of groups){
+    text(42,y,title.toUpperCase(),10,true,red);y+=14;
+    for(const l of lines){text(42,y,l,9.5,false,gray);y+=12}
+    y+=12;
+  }
+  pages.push({h:792,stream});
+  downloadFile(packPDF(pages,612,"Helvetica"),"pizzamenu.pdf");
+}
+function openTickets(save=false){
+  if(!permit())return;
+  if(!plan.length)return;
+  const standard=mobileView()&&!admin();
+  const mm=standard?0:Number(document.getElementById("ticketSize").value);
+  if(!save)return printKitchen(mm);
+  const url=URL.createObjectURL(kitchenPDF(mm)),a=document.createElement("a");
+  a.href=url;
+  a.download="pizzaorder.pdf";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),300000);
+}
+function openPartyPDF(recipe){
+  if(!permit())return;
+  const url=URL.createObjectURL(partyPDF(recipe)),a=document.createElement("a");
+  a.href=url;a.target="_blank";a.rel="noopener";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),300000);
+}
+function partyPDF(recipe){
+  if(blockedOrder())return null;
+  const k=recipeStyle,pan=k==="roman"||k==="detroit",tav=k==="tavern";
+  const {style,dim}=crustInfo();
+  const bg=parseInt(document.getElementById("ballValM").textContent);
+  const pages=[],ink=".09 .16 .24",red=".66 .19 .09",gray=".28 .35 .41";
+  let stream="",y=0;
+  function text(x,top,str,size=11,b=false,color=ink){
+    const safe=String(str).replace(/[\\()]/g,"\\$&").replace(/[^\x20-\x7e]/g,c=>c.charCodeAt(0)<256?"\\"+c.charCodeAt(0).toString(8).padStart(3,"0"):"");
+    stream+=`BT ${color} rg /${b?"B":"R"} ${size} Tf ${x} ${792-top} Td (${safe}) Tj ET\n`;
+  }
+  function rule(top){stream+=`.79 .82 .84 RG .65 w 42 ${792-top} m 570 ${792-top} l S\n`;}
+  function page(title){
+    if(stream)pages.push({h:792,stream});
+    stream="";
+    text(42,41,"NONA JEFF'S PIZZA PALACE     /     "+(recipe?"RECIPE":"PARTY PREP"),10,true,red);
+    text(42,76,title,24,true);
+    text(42,100,`${style}    /    ${numPies} x ${dim}    /    ${bg} g each    /    ${numPies*bg} g dough    /    ${dSt.wat}% hydration`,10,true,gray);
+    rule(114);rule(747);
+    text(42,765,"PIZZA CALC    /    "+(recipe?"KITCHEN COPY":"SUPPLIES LIST"),9,true,gray);
+    text(518,765,"PAGE  "+(pages.length+1),9,true,gray);
+    y=127;
+  }
+  function heading(title,mid="",right=""){
+    y+=17;text(42,y,title,14,true,red);text(319,y,mid,9,true,gray);text(493,y,right,9,true,gray);y+=10;
+  }
+  function wrap(str,limit=86){
+    const lines=[];let line="";
+    for(const w of str.split(/\s+/)){
+      if(line&&line.length+w.length>=limit){lines.push(line);line="";}
+      line+=(line?" ":"")+w;
+    }
+    if(line)lines.push(line);return lines;
+  }
+  function paragraph(str,label=""){
+    const lines=wrap(str);
+    if(y+lines.length*15+8>738)page("Instructions continued");
+    if(label)text(42,y+12,label,11,true,red);
+    for(const line of lines){text(label?76:42,y+12,line);y+=15;}
+    y+=8;
+  }
+  page(recipe?STYLES[k].name+" Pizza":"Pizza party supplies");
+  const grams=g=>(g<.1?+g.toPrecision(2):g<100?+g.toFixed(1):Math.round(g))+" g";
+  const count=batchRows.filter(i=>i.g>0).length+[...SAUCES,...CHEESES,...TOPS].filter(i=>i.p>0).length+(pan?1:2);
+  const pitch=count<=22?Math.min(25,Math.floor(442/count)):24;
+  function group(title,rows,mid="PORTIONS",right="TOTAL"){
+    if(!rows.length)return;
+    if(y+36+Math.min(pitch*rows.length,200)>735)page("Ingredients continued");
+    heading(title,mid,right);
+    for(const [name,detail,total] of rows){
+      if(y+pitch>734){page("Ingredients continued");heading(title,mid,right);}
+      if(!recipe)stream+=`.25 .32 .37 RG 1 w 43 ${792-y-15} 10 10 re S\n`;
+      text(recipe?42:65,y+15,name,11,true);
+      text(319,y+15,detail,10,false,gray);text(493,y+15,total,11,true);
+      rule(y+pitch-2);y+=pitch;
+    }
+    y+=5;
+  }
+  group("Dough",batchRows.filter(r=>r.g>0).map(r=>[stripE(r.n),r.p+"%",grams(r.g)]),"BAKER'S %");
+  const portions=items=>items.filter(i=>i.p>0).map(i=>{
+    if(SAUCES.includes(i))return [stripE(i.name),sauceDetail(i),grams(sauceTotal(i))];
+    const total=CHEESES.includes(i)?cheeseWeight(i):i.g*i.p;
+    const split=i.id==="mozz"?Math.round(2*(i.p-total/i.g)):0;
+    return [stripE(i.name),split?`${i.p-split} full + ${split} half at ${i.g} g/full`:`${i.p} x ${i.g} g`,grams(total)];
+  });
+  group("Sauces & bases",portions(SAUCES));
+  group("Cheese",portions(CHEESES));
+  group("Toppings & finishes",portions(TOPS));
+  group("For prep",pan?[["Extra olive oil","For pans and hands","As needed"]]:
+    [["Semola or semolina","For the peel","As needed"],["Extra olive oil","For dough containers","As needed"]],"USE","AMOUNT");
+  if(SAUCES.reduce((n,i)=>n+i.p,0)!==numPies)paragraph("Check sauce portions: the selected count differs from the number of pizzas.");
+  if(recipe){
+    page("Making the pizza");
+    let n=0;
+    function section(name,...steps){
+      if(y+40+wrap(steps[0]).length*15>733)page("Instructions continued");
+      heading(name);
+      steps.forEach(str=>paragraph(str,String(++n).padStart(2,"0")));
+    }
+    const divide=`Divide into ${numPies} portion${numPies===1?"":"s"} of ${bg} g each.`;
+    const solutes=[dSt.slt?"salt":"",dSt.sug?"sugar":""].filter(Boolean).join(" and ");
+    const mix=(solutes?`Dissolve the ${solutes} in the water. `:"Start with the water. ")+
+      `Mix in the flour${dSt.malt?" and malt":""}${dSt.yst?" with the instant yeast":""} on low until no dry patches remain.`+(dSt.oil?" Drizzle in the olive oil once the dough comes together.":"");
+    const prep="Portion toppings first. Cook raw meats fully and drain excess moisture from vegetables and fresh cheese.";
+    const finish="Add selected post-bake ingredients and finishing drizzles after baking.";
+    const methods={
+      ny:["Knead on low for about 8 minutes, then by hand for 2 minutes until smooth.",
+      "Stretch from the center, keeping a 1/2 to 1 inch rim. Transfer to a dusted peel. Spiral on the sauce, then scatter cheese from the outside in. Keep the center light.",
+      "Bake at 500°F for 5-10 minutes. Rotate once the base sets, about halfway through. Look for a browned underside and bubbling cheese."],
+      newhaven:["Mix for 5-6 minutes. Rest covered for 15 minutes, then fold the edges over the center until the dough feels elastic.",
+      "Stretch thinly into a loose oval with a narrow edge. Move to a dusted peel. Spread the sauce nearly to the edge and scatter cheese and toppings sparingly.",
+      "Bake at 550°F for about 4-7 minutes, turning after the base sets. Aim for dark blisters on the rim and a firm, lightly charred bottom."],
+      tavern:["Mix just until cohesive, about 3-4 minutes. Cover and rest 20 minutes so the stiff dough rolls out easily.",
+      "Roll each portion very thin, right to the edge. Dock all over with a fork. Move to a dusted peel and spread sauce, cheese and toppings almost to the edge.",
+      "Bake at 500°F for 7-11 minutes, turning halfway. Wait for a rigid, cracker-crisp base and browned edges. Cool on a rack before cutting into squares."],
+      roman:["Rest covered for 20 minutes. With damp hands, stretch and fold all four sides inward. Repeat twice at 20-minute intervals to build strength without extra flour.",
+      "Oil the tray. Ease the dough out with oiled fingertips, keeping the bubbles intact. Rest 15 minutes if it springs back. Dimple gently and proof until airy, about 45-90 minutes.",
+      "Parbake on the lower rack at 500°F for 7-10 minutes until set. Add sauce, cheese and toppings, then bake 5-8 minutes more until crisp."+(TOPS.find(t=>t.id==="mortadella").p?" Add mortadella after baking.":"")],
+      detroit:["Mix for 5 minutes until stretchy and tacky. Cover for 15 minutes, then fold the edges inward with wet hands. Do not knead in more flour.",
+      "Oil the bottom and sides of a deep metal pan. Press dough toward the corners. Rest 15 minutes, then finish stretching. Cover until puffy, about 30-60 minutes.",
+      "Spread cheese right against the pan walls for a crisp cheese crust. Add toppings and stripe sauce over them. Bake at 500°F on the lower rack for 12-18 minutes, until the edges caramelize and the center is baked through."]
+    };
+    const [knead,shapeStep,bake]=methods[k];
+    section("Making the dough",mix,knead);
+    section("Resting & portioning",divide+" "+(pan?"Fold each portion gently.":"Tuck the edges under and pinch the seam closed. Place in lightly oiled containers.")+
+      (!dSt.yst?" No yeast is selected. Rest covered until relaxed; expect little rise.":dSt.yst>=1?(pan?" Cover and move directly to the oiled pan for a same-day rise.":" Cover and rest at room temperature until relaxed and slightly puffy, about 45-90 minutes."):" Cover and refrigerate promptly at 35-38°F for "+(dSt.yst<=.15?"48-72":dSt.yst<=.7?"12-24":"6-12")+" hours. Bring out "+(pan?"30-60 minutes":"1-2 hours")+" before shaping."));
+    section("Shaping & topping",`Preheat to ${k==="newhaven"?550:500}°F ${pan?"for 30 minutes with a rack in the lower third.":"for 1 hour with a steel or stone on the middle rack."} ${prep}`,shapeStep);
+    section("Cooking the pizza",(pan?"":"Shake the peel gently to check for sticking, then launch. ")+bake,
+      (pan?"Loosen the edges and lift onto a wire rack. ":tav?"":"Cool briefly on a wire rack before slicing. ")+finish);
+    section("Kitchen notes","Times assume instant yeast. Warm dough rises faster; shorten the rest if it is already puffy. Check the base early and adjust bake time for your oven and crust thickness.");
+    if(!pan&&!tav)paragraph("Stretching demonstration: https://youtu.be/GtAeKM_f2WU");
+    if(plan.length){
+      page("Pizza lineup");
+      paragraph("Follow the builds below. If you adjusted sauce or cheese counts manually, use the ingredient totals on the first pages and redistribute portions as needed.");
+      for(const p of plan){
+        const lines=wrap([p.s+" - "+levels[level(p)]+" ("+sauceGrams(p)+" g)",p.base.map(b=>p.split&&b==="Mozzarella"?"1/2 Mozzarella":b).join(", ")||"No base cheese",...p.extras].join("  /  "));
+        if(y+45+lines.length*15>735)page("Pizza lineup continued");
+        heading("#"+p.n+"   "+p.t);
+        lines.forEach(line=>{text(42,y+12,line);y+=15;});y+=9;rule(y);
+      }
+    }
+  }
+  pages.push({h:792,stream});
+  return packPDF(pages,612,"Helvetica");
+}
+function resetAll(){
+  customPies.length=0;
+  numPies=4;document.getElementById("pieDisp").textContent=4;
+  document.getElementById("styleSel").value="ny";document.getElementById("presetSel").value="none";
+  TOPS.forEach(t=>t.p=0);
+  SAUCES.forEach((s,i)=>s.p=i===0?4:0);
+  CHEESES.forEach((c,i)=>c.p=i<2?4:0);
+  pieSelections=[];plan=[];customPies.length=0;applyStyle();initPieBuilder();toast("🔄 Reset complete");
+}
+applyStyle();
+initPieBuilder();
+if(mobileView())goTab("menu",byId("menuNav"));
+</script>
+</body>
+</html>
